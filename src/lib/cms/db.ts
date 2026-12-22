@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS article (
   summary TEXT NOT NULL DEFAULT '',
   html TEXT NOT NULL DEFAULT '',
   category TEXT NOT NULL DEFAULT '使用教程',
-  author TEXT NOT NULL DEFAULT '小马名片内容团队',
+  author TEXT NOT NULL DEFAULT '小马名片通内容团队',
   cover TEXT NOT NULL DEFAULT '',
   keywords TEXT NOT NULL DEFAULT '',
   status TEXT NOT NULL DEFAULT 'draft',

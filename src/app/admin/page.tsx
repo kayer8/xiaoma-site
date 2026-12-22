@@ -54,7 +54,7 @@ const EMPTY_DRAFT: Draft = {
   summary: '',
   html: '',
   category: ARTICLE_CATEGORIES[0],
-  author: '小马名片内容团队',
+  author: '小马名片通内容团队',
   cover: '',
   keywords: '',
   status: 'draft',
@@ -321,7 +321,7 @@ export default function AdminPage() {
   return (
     <div className="flex min-h-screen">
       <aside className="hidden w-52 shrink-0 border-r border-slate-200 bg-white px-3 py-5 lg:block">
-        <p className="px-3 text-sm font-semibold text-slate-900">小马名片</p>
+        <p className="px-3 text-sm font-semibold text-slate-900">小马名片通</p>
         <p className="px-3 text-[11px] text-slate-400">内容后台</p>
         <nav className="mt-5 space-y-1 text-sm">
           {[
@@ -846,7 +846,7 @@ function LoginView({
 
   return (
     <div className="mx-auto max-w-[380px] px-4 py-20">
-      <h1 className="text-xl font-semibold text-slate-900">小马名片 · 内容后台</h1>
+      <h1 className="text-xl font-semibold text-slate-900">小马名片通 · 内容后台</h1>
       <p className="mt-1 text-sm text-slate-500">请使用管理员账号登录</p>
       <form
         className="mt-6 space-y-3"

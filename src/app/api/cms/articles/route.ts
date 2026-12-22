@@ -36,7 +36,7 @@ export async function POST(request: Request) {
     summary: body.summary?.trim() || summaryFromHtml(html),
     html,
     category: body.category ?? '使用教程',
-    author: body.author?.trim() || '小马名片内容团队',
+    author: body.author?.trim() || '小马名片通内容团队',
     cover: body.cover ?? '',
     keywords: body.keywords ?? '',
     status: body.status === 'published' ? 'published' : 'draft',

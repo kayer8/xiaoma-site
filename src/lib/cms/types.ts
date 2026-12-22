@@ -43,7 +43,7 @@ export const EMPTY_ARTICLE: ArticleInput = {
   summary: '',
   html: '',
   category: ARTICLE_CATEGORIES[0],
-  author: '小马名片内容团队',
+  author: '小马名片通内容团队',
   cover: '',
   keywords: '',
   status: 'draft',

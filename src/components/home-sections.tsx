@@ -31,7 +31,7 @@ export function HomeSections() {
     <>
       <HeroSection
         onLearnMore={() => gotoSection('card-showcase')}
-        onOpenConsult={() => openConsult('咨询小马名片产品与企业开通方案')}
+        onOpenConsult={() => openConsult('咨询小马名片通产品与企业开通方案')}
       />
       <CardShowcaseSection />
       <WorkflowSection />

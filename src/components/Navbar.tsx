@@ -50,7 +50,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-hidden="true"
             className="w-8 h-8 shrink-0 object-contain"
           />
-          <span className="text-lg font-bold tracking-tight text-slate-900">小马名片</span>
+          <span className="text-lg font-bold tracking-tight text-slate-900">小马名片通</span>
         </button>
 
         {/* Zone 2: Concise Navigation Links */}

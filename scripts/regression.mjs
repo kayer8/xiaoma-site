@@ -38,7 +38,7 @@ async function main() {
 
   const llms = await page('/llms.txt');
   check('llms.txt 200', llms.status === 200);
-  check('llms.txt 含站点说明', llms.text.includes('# 小马名片'));
+  check('llms.txt 含站点说明', llms.text.includes('# 小马名片通'));
 
   const sitemap = await page('/sitemap.xml');
   check('sitemap 200', sitemap.status === 200);

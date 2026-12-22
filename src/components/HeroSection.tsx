@@ -27,7 +27,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onLearnMore, onOpenCon
             </h1>
 
             <p className="mt-5 max-w-[650px] text-base sm:text-[17px] text-slate-600 leading-[1.7]">
-              小马名片把联系方式、公司介绍、产品服务、项目案例和视频，装进一张可以微信转发的数字名片。打开即看，不用下载
+              小马名片通把联系方式、公司介绍、产品服务、项目案例和视频，装进一张可以微信转发的数字名片。打开即看，不用下载
               App；发给客户，谁看过、看了多久，你都能看到。
             </p>
 
@@ -69,7 +69,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onLearnMore, onOpenCon
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <img
               src="/hero-visual.webp"
-              alt="小马名片界面示意：个人电子名片、企业名片管理与数据追踪"
+              alt="小马名片通界面示意：个人电子名片、企业名片管理与数据追踪"
               width={864}
               height={1152}
               fetchPriority="high"

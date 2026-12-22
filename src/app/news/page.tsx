@@ -10,7 +10,7 @@ const PAGE_SIZE = 10;
 export const metadata: Metadata = {
   title: '新闻动态｜电子名片制作、企业名片管理与营销实战',
   description:
-    '小马名片新闻动态：电子名片制作教程、企业名片管理实践、名片营销与私域运营方法，以及产品更新说明。',
+    '小马名片通新闻动态：电子名片制作教程、企业名片管理实践、名片营销与私域运营方法，以及产品更新说明。',
   alternates: { canonical: '/news' },
 };
 
@@ -55,7 +55,7 @@ export default async function NewsListPage({ searchParams }: { searchParams: Sea
   const collectionJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: '小马名片新闻动态',
+    name: '小马名片通新闻动态',
     url: 'https://xiaomarun.com/news',
     mainEntity: {
       '@type': 'ItemList',

@@ -4,16 +4,16 @@ import { ConsultProvider } from '@/components/consult-provider';
 import { SiteShell } from '@/components/site-shell';
 
 const SITE_URL = 'https://xiaomarun.com';
-const SITE_NAME = '小马名片';
-const SITE_TITLE = '小马名片｜微信电子名片小程序，名片制作与企业名片管理';
+const SITE_NAME = '小马名片通';
+const SITE_TITLE = '小马名片通｜微信电子名片小程序，名片制作与企业名片管理';
 const SITE_DESCRIPTION =
-  '小马名片是微信小程序电子名片工具，3 分钟完成个人名片制作：自选名片模板、自由调整名片设计与内容模块，图文视频附件都能放进名片；企业可统一管理员工企业名片与席位，并查看名片访问数据。';
+  '小马名片通是微信小程序电子名片工具，3 分钟完成个人名片制作：自选名片模板、自由调整名片设计与内容模块，图文视频附件都能放进名片；企业可统一管理员工企业名片与席位，并查看名片访问数据。';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: '%s｜小马名片',
+    template: '%s｜小马名片通',
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [{ url: '/og/og-cover-opt.jpg', width: 1376, height: 768, alt: '小马名片微信小程序名片预览' }],
+    images: [{ url: '/og/og-cover-opt.jpg', width: 1376, height: 768, alt: '小马名片通微信小程序名片预览' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -59,7 +59,7 @@ const organizationJsonLd = {
       '@id': `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
       name: SITE_NAME,
-      alternateName: '小马名片企业官网',
+      alternateName: '小马名片通企业官网',
       inLanguage: 'zh-CN',
       publisher: { '@id': `${SITE_URL}/#organization` },
     },

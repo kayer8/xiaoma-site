@@ -12,7 +12,7 @@ export const WorkflowSection: React.FC = () => {
         <div className="mb-10 lg:mb-14">
           <div className="text-sm font-medium text-[#1447E6] mb-2">名片制作流程</div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 [text-wrap:balance]">
-            电子名片如何制作生成？三分钟快速配置小马名片主页
+            电子名片如何制作生成？三分钟快速配置小马名片通主页
           </h2>
           <p className="mt-3 max-w-[720px] text-base text-slate-600 leading-relaxed">
             不需要懂排版和设计基础，普通人选样式、填资料、加内容就能做出好看简约的电子名片。三分钟完成主页配置，个人名片和企业名片都适用；做完直接转发微信，对方点开即看。不用下载 App，名片内容更新后，已经发出去的也会同步最新版本。

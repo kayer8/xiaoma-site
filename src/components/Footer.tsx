@@ -98,7 +98,7 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="lg:col-span-5">
             <h2 className="text-xl sm:text-2xl font-bold text-white">关于我们</h2>
             <p className="mt-3 text-sm text-slate-300 leading-relaxed">
-              小马名片是面向个人与企业的微信小程序电子名片产品，提供名片制作、企业名片统一管理、名片访问数据追踪与企业私有化部署能力，帮助个人与团队把联系方式、业务内容与品牌形象装进一张可分享的数字名片。
+              小马名片通是面向个人与企业的微信小程序电子名片产品，提供名片制作、企业名片统一管理、名片访问数据追踪与企业私有化部署能力，帮助个人与团队把联系方式、业务内容与品牌形象装进一张可分享的数字名片。
             </p>
 
             <div className="mt-6 space-y-3 text-sm">
@@ -226,7 +226,7 @@ export const Footer: React.FC<FooterProps> = ({
               需要为团队配置企业电子名片？
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed">
-              欢迎添加小马名片客服微信，了解企业名片模板同步、5 人免费席位试用及团队扩容报价方案。
+              欢迎添加小马名片通客服微信，了解企业名片模板同步、5 人免费席位试用及团队扩容报价方案。
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
               <span className="text-slate-400">客服微信号：</span>
@@ -269,7 +269,7 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <span className="inline-flex items-center gap-2">
             <img src="/logo.png" alt="" aria-hidden="true" className="h-6 w-6 object-contain" />
-            <span className="text-sm font-semibold text-white">小马名片</span>
+            <span className="text-sm font-semibold text-white">小马名片通</span>
           </span>
           <span>微信小程序电子名片 · 面向个人与企业团队</span>
         </div>

@@ -49,7 +49,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onBackHome, onOpenConsult }) =
             className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-[#1447E6] transition-colors py-1.5 rounded-md focus-visible:outline-2 focus-visible:outline-[#1447E6]"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>返回小马名片首页</span>
+            <span>返回小马名片通首页</span>
           </button>
         </div>
 
@@ -57,7 +57,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onBackHome, onOpenConsult }) =
         <div className="mb-8">
           <div className="text-sm font-medium text-[#1447E6] mb-2">帮助中心 · 常见问题</div>
           <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900">
-            小马名片常见问题解答
+            小马名片通常见问题解答
           </h1>
           <p className="mt-3 text-base text-slate-600">
             涵盖小程序使用、名片内容组合、企业席位计费、离职处理与访问数据说明。

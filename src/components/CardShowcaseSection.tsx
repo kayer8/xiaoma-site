@@ -105,7 +105,7 @@ export const CardShowcaseSection: React.FC = () => {
             一张优质的电子名片到底由什么构成？
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
-            小马名片由四个区域组成：头部身份区让客户 3 秒记住你是谁，联系区把电话、微信、邮箱、地址排成一排方便一键拨号联系和导航，介绍区用企业简介、产品服务、案例和视频说清你能做什么，底部功能区负责存入通讯录、生成和转发分享海报。
+            小马名片通由四个区域组成：头部身份区让客户 3 秒记住你是谁，联系区把电话、微信、邮箱、地址排成一排方便一键拨号联系和导航，介绍区用企业简介、产品服务、案例和视频说清你能做什么，底部功能区负责存入通讯录、生成和转发分享海报。
           </p>
         </div>
 
@@ -174,7 +174,7 @@ export const CardShowcaseSection: React.FC = () => {
               {/* Simulated WeChat Mini Program Top Capsule Bar */}
               <div className="bg-white rounded-t-xl border-b border-slate-100 px-4 py-2.5 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-slate-800">小马名片</span>
+                  <span className="text-xs font-semibold text-slate-800">小马名片通</span>
                   <span className="text-[11px] text-slate-400">· {currentZoneMeta.title}</span>
                 </div>
                 <div className="flex items-center gap-2 px-2.5 py-1 rounded-full border border-slate-200 text-[11px] text-slate-500">

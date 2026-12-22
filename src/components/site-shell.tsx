@@ -35,7 +35,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         currentPage={pathname === '/faq' ? 'faq' : 'home'}
         onNavigateSection={gotoSection}
         onOpenFaqPage={openFaq}
-        onOpenConsult={() => openConsult('了解小马名片个人版或企业版方案')}
+        onOpenConsult={() => openConsult('了解小马名片通个人版或企业版方案')}
       />
       <main className="flex-1">{children}</main>
       <Footer
