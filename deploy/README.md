@@ -26,8 +26,8 @@
 推荐用脚本（本地仓库根目录）：
 
 ```bash
-pnpm deploy --dry-run   # 只导出源码包，检查流程
-pnpm deploy             # 上传源码 → 服务器安装依赖并构建 → 重启 systemd
+pnpm deploy:site --dry-run   # 只导出源码包，检查流程
+pnpm deploy:site        # 上传源码 → 服务器安装依赖并构建 → 重启 systemd
 ```
 
 等价的手工步骤：
@@ -49,7 +49,7 @@ ssh xiaoma 'tar -xzf /tmp/src.tgz -C /opt/xiaoma-site/src && rm -f /tmp/src.tgz 
 **代码回滚**（发布上一个提交）：
 
 ```bash
-DEPLOY_REF=<上一个提交> pnpm deploy
+DEPLOY_REF=<上一个提交> pnpm deploy:site
 ```
 
 **切回旧静态站**（整站回滚，秒级）：

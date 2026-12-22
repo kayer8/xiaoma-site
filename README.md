@@ -53,8 +53,8 @@ pnpm start            # 生产模式，默认 3100
 ## 部署
 
 ```bash
-pnpm deploy --dry-run   # 只导出源码包，检查流程
-pnpm deploy             # 上传源码 → 服务器构建 → 重启 systemd
+pnpm deploy:site --dry-run   # 只导出源码包，检查流程
+pnpm deploy:site        # 上传源码 → 服务器构建 → 重启 systemd
 ```
 
 部署细节、服务器信息和回滚步骤见 [deploy/README.md](deploy/README.md)。

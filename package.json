@@ -10,7 +10,7 @@
     "dev": "next dev -p 3100",
     "build": "next build",
     "start": "next start",
-    "deploy": "node scripts/deploy-site.mjs"
+    "deploy:site": "node scripts/deploy-site.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.546.0",

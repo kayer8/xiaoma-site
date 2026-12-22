@@ -10,8 +10,8 @@ import path from 'node:path';
  * 内容库 CMS_DATA_DIR 独立于源码目录，发布不会覆盖文章与媒体。
  *
  * 用法：
- *   pnpm deploy --dry-run   只导出源码包，不连服务器
- *   pnpm deploy             真实发布
+ *   pnpm deploy:site --dry-run   只导出源码包，不连服务器
+ *   pnpm deploy:site             真实发布
  *
  * 环境变量：
  *   DEPLOY_HOST       SSH 别名或 user@host，默认 xiaoma
@@ -71,7 +71,7 @@ function main() {
   ]);
 
   log('发布完成');
-  log(`回滚：本地切回上一个提交后重新执行 pnpm deploy（DEPLOY_REF=<提交> pnpm deploy 也可指定提交）`);
+  log(`回滚：本地切回上一个提交后重新执行 pnpm deploy:site（DEPLOY_REF=<提交> pnpm deploy:site 也可指定提交）`);
 }
 
 main();
