@@ -63,10 +63,10 @@ function main() {
       `tar -xzf ${remoteTarball} -C ${remoteDir}`,
       `rm -f ${remoteTarball}`,
       `cd ${remoteDir}`,
-      'pnpm install --frozen-lockfile',
+      'CI=true pnpm install --frozen-lockfile',
       'pnpm build',
       'sudo systemctl restart xiaoma-site',
-      'sudo systemctl --no-pager --lines=0 status xiaoma-site || true',
+      'sudo systemctl --no-pager --lines=0 status xiaoma-site',
     ].join(' && '),
   ]);
 
