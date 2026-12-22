@@ -1,12 +1,16 @@
 {
-  "name": "@card/site-next",
+  "name": "xiaoma-site",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@10.33.1",
+  "engines": {
+    "node": ">=22 <23"
+  },
   "scripts": {
     "dev": "next dev -p 3100",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "deploy": "node scripts/deploy-site.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.546.0",
