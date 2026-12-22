@@ -1,0 +1,20 @@
+[Unit]
+Description=Xiaoma official site (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/xiaoma-site/src/apps/site-next
+Environment=NODE_ENV=production
+Environment=PORT=3302
+Environment=HOSTNAME=127.0.0.1
+Environment=CMS_DATA_DIR=/opt/xiaoma-cms
+ExecStart=/usr/local/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3302
+Restart=always
+RestartSec=5
+StandardOutput=append:/opt/xiaoma-site/logs/site.log
+StandardError=append:/opt/xiaoma-site/logs/site.error.log
+
+[Install]
+WantedBy=multi-user.target

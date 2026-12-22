@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-primary: #1447e6;
+    --brand-primary-hover: #1039b8;
+    --brand-deep: #0b1f5b;
+    --brand-soft: #eff4ff;
+    --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-card-float {
+  animation: cardFloat 5.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+@keyframes flowSlide {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+.animate-flow-slide {
+  animation: flowSlide 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-card-float,
+  .animate-flow-slide {
+    animation: none;
+  }
+}
+
+/* Custom clean scrollbar for the interactive mini-program preview */
+.card-preview-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.card-preview-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.card-preview-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+.card-preview-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.6);
+}
+
+/* 文章正文排版：Tailwind 预检会清空标签默认样式，这里只补回文章需要的部分 */
+.article-body {
+  color: #334155;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.article-body > * + * {
+  margin-top: 1.1em;
+}
+.article-body h2 {
+  margin-top: 2em;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.4;
+}
+.article-body h3 {
+  margin-top: 1.6em;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.5;
+}
+.article-body p {
+  margin-top: 0.9em;
+}
+.article-body ul,
+.article-body ol {
+  margin-top: 0.9em;
+  padding-left: 1.4em;
+}
+.article-body ul { list-style: disc; }
+.article-body ol { list-style: decimal; }
+.article-body li { margin-top: 0.4em; }
+.article-body a {
+  color: #1447e6;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.article-body strong { font-weight: 600; color: #0f172a; }
+.article-body blockquote {
+  border-left: 3px solid #dbeafe;
+  padding-left: 1em;
+  color: #475569;
+}
+.article-body img {
+  border-radius: 8px;
+  height: auto;
+  max-width: 100%;
+}
+.article-body code {
+  background: #f1f5f9;
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+}
+.article-body pre {
+  background: #0f172a;
+  border-radius: 8px;
+  color: #e2e8f0;
+  overflow-x: auto;
+  padding: 1em;
+}
+.article-body table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95em;
+}
+.article-body th,
+.article-body td {
+  border: 1px solid #e2e8f0;
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+.article-body th { background: #f8fafc; font-weight: 600; }
+
+/* 富文本编辑器的空状态提示 */
+.article-body[data-placeholder]:empty::before {
+  content: attr(data-placeholder);
+  color: #94a3b8;
+  pointer-events: none;
+}
+/* 编辑器内的图片不超出正文宽度 */
+.article-body img {
+  max-width: 100%;
+  height: auto;
+}
