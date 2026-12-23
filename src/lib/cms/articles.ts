@@ -113,7 +113,8 @@ export function createArticle(input: ArticleInput): Article {
   const base = resolveSlug(input.slug, input.title);
   const slug = uniqueSlug(base, takenSlugs());
   const publishAt = input.publishAt ?? '';
-  const publishedAt = resolvePublishedAt(input.status, publishAt, '');
+  const publishedAt =
+    input.status === 'published' ? resolvePublishedAt(input.status, publishAt, now) : '';
 
   database()
     .prepare(
@@ -151,7 +152,10 @@ export function updateArticle(id: string, input: ArticleInput): Article {
   const base = resolveSlug(input.slug, input.title) || current.slug;
   const slug = base === current.slug ? base : uniqueSlug(base, takenSlugs(id));
   const publishAt = input.publishAt ?? '';
-  const publishedAt = resolvePublishedAt(input.status, publishAt, current.publishedAt);
+  const publishedAt =
+    input.status === 'published'
+      ? resolvePublishedAt(input.status, publishAt, current.publishedAt || now)
+      : current.publishedAt;
 
   // 地址变更时记录 301，避免已收录链接失效。
   if (slug !== current.slug) {
@@ -264,16 +268,38 @@ export function readingMinutesOf(html: string): number {
   return Math.max(1, Math.ceil(htmlToText(html).length / 450));
 }
 
-/** 从正文提取 H2/H3 标题，用于文章目录。 */
+/** 给正文 H2/H3 补齐目录锚点 id，已有 id 保持不变。 */
+export function withHeadingIds(html: string): string {
+  const used = new Set<string>();
+  for (const match of html.matchAll(/<h[23]\b[^>]*\bid\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+    const id = match[1] || match[2];
+    if (id) used.add(id);
+  }
+
+  let index = 0;
+  return html.replace(/<(h[23])\b([^>]*)>/gi, (full, tag: string, attrs: string) => {
+    if (/\bid\s*=\s*(?:"[^"]*"|'[^']*')/i.test(attrs)) return full;
+    let id: string;
+    do {
+      index += 1;
+      id = `section-${index}`;
+    } while (used.has(id));
+    used.add(id);
+    return `<${tag}${attrs} id="${id}">`;
+  });
+}
+
+/** 从正文提取 H2/H3 标题，用于文章目录。调用前先用 withHeadingIds 补齐 id。 */
 export function htmlHeadings(html: string): { id: string; title: string; level: number }[] {
   const headings: { id: string; title: string; level: number }[] = [];
-  const regex = /<h([23])[^>]*?(?:id="([^"]*)")?[^>]*>([\s\S]*?)<\/h\1>/gi;
+  const regex =
+    /<h([23])\b[^>]*\bid\s*=\s*(?:"([^"]*)"|'([^']*)')[^>]*>([\s\S]*?)<\/h\1>/gi;
   let match: RegExpExecArray | null;
   while ((match = regex.exec(html))) {
-    const title = match[3].replace(/<[^>]+>/g, '').trim();
+    const title = match[4].replace(/<[^>]+>/g, '').trim();
     if (!title) continue;
     headings.push({
-      id: match[2] || `section-${headings.length + 1}`,
+      id: match[2] || match[3],
       title,
       level: Number(match[1]),
     });

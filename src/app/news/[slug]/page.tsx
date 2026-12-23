@@ -8,6 +8,7 @@ import {
   htmlHeadings,
   listPublishedArticles,
   readingMinutesOf,
+  withHeadingIds,
 } from '@/lib/cms/articles';
 import { normalizeRequestSlug } from '@/lib/cms/slug';
 
@@ -33,6 +34,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
   const title = article.seoTitle || article.title;
   const description = article.seoDescription || article.summary;
+  const modifiedAt =
+    article.publishedAt && article.updatedAt < article.publishedAt
+      ? article.publishedAt
+      : article.updatedAt;
 
   return {
     title,
@@ -44,13 +49,19 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       description,
       url: `${SITE}/news/${encodeURIComponent(article.slug)}`,
       publishedTime: article.publishedAt,
-      modifiedTime: article.updatedAt,
+      modifiedTime: modifiedAt,
       authors: [article.author],
       images: [
         article.cover
           ? { url: article.cover, alt: article.title }
           : { url: '/og/og-cover-opt.jpg', width: 1376, height: 768, alt: article.title },
       ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [article.cover || '/og/og-cover-opt.jpg'],
     },
   };
 }
@@ -66,7 +77,12 @@ export default async function ArticlePage({ params }: { params: Params }) {
   }
 
   const url = `${SITE}/news/${encodeURIComponent(article.slug)}`;
-  const headings = htmlHeadings(article.html);
+  const contentHtml = withHeadingIds(article.html);
+  const headings = htmlHeadings(contentHtml);
+  const modifiedAt =
+    article.publishedAt && article.updatedAt < article.publishedAt
+      ? article.publishedAt
+      : article.updatedAt;
   const related = listPublishedArticles()
     .filter((item) => item.slug !== article.slug)
     .slice(0, 3);
@@ -87,7 +103,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
         headline: article.title,
         description: article.summary,
         datePublished: article.publishedAt,
-        dateModified: article.updatedAt,
+        dateModified: modifiedAt,
         author: { '@type': 'Organization', name: article.author },
         publisher: { '@id': `${SITE}/#organization` },
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
@@ -122,7 +138,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
           </h1>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500">
             <span>{article.author}</span>
-            <time dateTime={article.updatedAt}>更新于 {formatDate(article.updatedAt)}</time>
+            <time dateTime={modifiedAt}>更新于 {formatDate(modifiedAt)}</time>
             <span>{readingMinutesOf(article.html)} 分钟阅读</span>
           </div>
         </header>
@@ -161,7 +177,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
             ) : null}
             <div
               className="article-body max-w-[760px]"
-              dangerouslySetInnerHTML={{ __html: article.html }}
+              dangerouslySetInnerHTML={{ __html: contentHtml }}
             />
           </div>
 
