@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   verification: {
     google: 'c-tUR6gMqjd1K1OpCrRr28Y3OVBNVVevUGdORWannQY',
+    other: {
+      'msvalidate.01': '185CABB9FA04CDC31AD22283269D3370',
+    },
   },
   openGraph: {
     type: 'website',
