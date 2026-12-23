@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
+  verification: {
+    google: 'c-tUR6gMqjd1K1OpCrRr28Y3OVBNVVevUGdORWannQY',
+  },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
